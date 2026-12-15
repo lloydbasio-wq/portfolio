@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>John Lloyd M. Basio | Portfolio</title>
+  <meta name="description" content="Portfolio of John Lloyd M. Basio, BSIT student at Davao Oriental State University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo" aria-label="Home">
+      <span class="logo-mark">&lt;/&gt;</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="hero">
+      <div class="hero-content reveal">
+        <span class="badge"><span class="prompt">&gt;_</span> IT Student &middot; ITBAN-3B</span>
+        <h1>John Lloyd <span class="gradient-text">M. Basio</span></h1>
+        <p class="lead">
+          Third-year BSIT student at Davao Oriental State University, building web projects
+          and learning by vibe coding.
+        </p>
+        <div class="chips">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Git</span><span>&hellip;</span>
+        </div>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Wanna work together? &rarr;</a>
+          <a href="#projects" class="btn btn-ghost">View my work</a>
+        </div>
+      </div>
+
+      <div class="terminal reveal" aria-hidden="true">
+        <div class="terminal-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="terminal-title">student@portfolio ~</span>
+        </div>
+        <pre class="terminal-body"><code><span class="t-prompt">$</span> whoami
+<span class="t-out">John Lloyd M. Basio</span>
+<span class="t-prompt">$</span> cat education.txt
+<span class="t-out">A.P. Mamada Elementary School</span>
+<span class="t-out">Manay National High School</span>
+<span class="t-out">DOrSU - BSIT (3rd Year)</span>
+<span class="t-prompt">$</span> ls -la skills/
+<span class="t-out">drwxr-xr-x  vibe_coding/</span>
+<span class="t-out">drwxr-xr-x  gaming/</span>
+<span class="t-out">drwxr-xr-x  web_development/</span>
+<span class="t-prompt">$</span> <span class="cursor"></span></code></pre>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="section-header reveal">
+        <p class="eyebrow">Profile</p>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="profile-card reveal">
+          <img src="profile.png" alt="Portrait of John Lloyd M. Basio" class="profile-photo">
+          <div class="profile-info">
+            <h3>John Lloyd M. Basio</h3>
+            <p>BSIT Student &middot; ITBAN-3B</p>
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <p>
+            Hi! It's Lloyd, a third-year University student of Davao Oriental State University under the program of Bachelor of Science in 
+            Information Technology. Fun facts about me deals with vibe coding, extra time for gaming, and learning new things about web development and programming.
+            I am currently learning more about vibe coding and web development.
+          <!-- EDIT: replace with your short background or goals -->
+          <p>Background: a short summary of my into's and abouts.</p>
+          <div class="stats">
+            <div class="stat-card"><h3>3rd</h3><p>Year IT Student</p></div>
+            <div class="stat-card"><h3>1</h3><p>Projects</p></div>
+            <div class="stat-card"><h3>2</h3><p>Core Skills</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="section-header reveal">
+        <p class="eyebrow">Skills</p>
+        <h2>Tech Stack &amp; Skills</h2>
+        <p class="section-sub">Tools and technologies I work with, plus the things that keep me sharp.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal"><span class="skill-icon html">H</span><h3>HTML5</h3><p>Semantic pages</p></div>
+        <div class="skill-card reveal"><span class="skill-icon css">C</span><h3>CSS3</h3><p>Responsive layouts</p></div>
+        <div class="skill-card reveal"><span class="skill-icon js">JS</span><h3>JavaScript</h3><p>Interactivity</p></div>
+        <div class="skill-card reveal"><span class="skill-icon php">P</span><h3>PHP</h3><p>Server-side logic</p></div>
+        <div class="skill-card reveal"><span class="skill-icon sql">DB</span><h3>MySQL</h3><p>Database design</p></div>
+        <div class="skill-card reveal"><span class="skill-icon git">G</span><h3>Git &amp; GitHub</h3><p>Version control</p></div>
+        <div class="skill-card reveal"><span class="skill-icon vibe">AI</span><h3>Vibe Coding</h3><p>AI-assisted building</p></div>
+        <div class="skill-card reveal"><span class="skill-icon game">&#127918;</span><h3>Gaming</h3><p>Strategy &amp; teamwork</p></div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="section-header reveal">
+        <p class="eyebrow">Education</p>
+        <h2>My Academic Journey</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <span class="timeline-year">Primary</span>
+            <h3>A.P. Mamada Elementary School</h3>
+            <p>Primary/Elementary education</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <span class="timeline-year">Secondary</span>
+            <h3>Manay National High School</h3>
+            <p>Junior and Senior High School</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <span class="timeline-dot active"></span>
+          <div class="timeline-card">
+            <span class="timeline-year">Present</span>
+            <h3>Davao Oriental State University (DOrSU)</h3>
+            <p>Bachelor of Science in Information Technology, 3rd Year</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="section-header reveal">
+        <p class="eyebrow">Portfolio</p>
+        <h2>Featured Projects</h2>
+        <p class="section-sub">A selection of my recent work. Each project links to its source code and live site.</p>
+      </div>
+
+      <div class="filter-tabs reveal" role="tablist">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="php">PHP / MySQL</button> 
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal" data-category="web php">
+          <div class="project-thumb">
+            <img src="screenshots/matiao.png" alt="Matiao Safety Insights screenshot" onerror="this.remove()">
+            <span class="thumb-label">Matiao</span>
+          </div>
+          <div class="project-body">
+            <h3>Matiao Safety Insights</h3>
+            <p>A PHP and MySQL research website built on XAMPP, with database design and a questionnaire for Purok Matahimik-1.</p>
+            <div class="tags"><span>PHP</span><span>MySQL</span><span>XAMPP</span></div>
+            <div class="project-links">
+              <!-- EDIT: replace # with your repository and live links -->
+              <a href="#" class="project-link">GitHub &rarr;</a>
+              <a href="#" class="project-link">Live Site &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="section-header reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's Connect</h2>
+        <p class="section-sub">Have a project in mind or want to collaborate? Send me a message and I'll get back to you.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <a href="mailto:lloydbasio@gmail.com" class="info-row">
+            <span class="info-icon">&#9993;</span>
+            <div><h4>Email</h4><p>lloydbasio@gmail.com</p></div>
+          </a>
+          <a href="tel:+639813618860" class="info-row">
+            <span class="info-icon">&#128222;</span>
+            <div><h4>Phone</h4><p>+63 981 361 8860</p></div>
+          </a>
+          <div class="info-row">
+            <span class="info-icon">&#128205;</span>
+            <div><h4>Location</h4><p>Philippines</p></div>
+          </div>
+          <a href="https://github.com/lloydbasio-wq" target="_blank" rel="noopener" class="info-row">
+            <span class="info-icon">&#128025;</span>
+            <div><h4>GitHub</h4><p>github.com/lloydbasio-wq</p></div>
+          </a>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <label>
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="your@email.com" required>
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <!-- EDIT: replace with your real URLs -->
+      <a href="https://github.com/your-username/portfolio" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://your-username.github.io/portfolio/" target="_blank" rel="noopener">Live Website</a>
+    </div>
+    <p>&copy; <span id="year"></span> John Lloyd M. Basio. Built with HTML, CSS, and JavaScript.
+    All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

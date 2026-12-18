@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("portfolio-theme") || "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | John Lloyd M. Basio</title>
+  <meta name="description" content="Projects by John Lloyd M. Basio, including Matiao Safety Insights.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="brand">JLB<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="education.html">Education</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Choose a theme">
+      <button class="swatch sw-dark" data-set-theme="dark" aria-label="Dark theme" title="Dark"></button>
+      <button class="swatch sw-light" data-set-theme="light" aria-label="Light theme" title="Light"></button>
+      <button class="swatch sw-khaki" data-set-theme="khaki" aria-label="Khaki theme" title="Khaki"></button>
+      <button class="swatch sw-milky" data-set-theme="milky" aria-label="Milky Universe theme" title="Milky Universe"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">04 &middot; Projects</p>
+      <h1>Selected <span class="grad">work</span></h1>
+      <p>Projects I've built, with their source code and live links.</p>
+    </div>
+
+    <div class="filter-tabs reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="php">PHP / MySQL</button>
+    </div>
+
+    <div class="projects-grid">
+      <article class="card project-card reveal" data-category="web php">
+        <div class="project-thumb">
+          <img src="screenshots/matiao.png" alt="Matiao Safety Insights screenshot" onerror="this.remove()">
+          <span class="thumb-label">Matiao</span>
+        </div>
+        <div class="project-body">
+          <h3>Matiao Safety Insights</h3>
+          <p>A PHP and MySQL research website built on XAMPP, with database design and a questionnaire for Purok Matahimik-1.</p>
+          <div class="tags"><span>PHP</span><span>MySQL</span><span>XAMPP</span></div>
+          <div class="project-links">
+            <!-- EDIT: replace # with your real links -->
+            <a href="https://github.com/lloydbasio-wq/portfolio" target="_blank" rel="noopener">GitHub &rarr;</a>
+            <a href="https://lloydbasio-wq.github.io/portfolio/" target="_blank" rel="noopener">Live Site &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://github.com/lloydbasio-wq/portfolio" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://lloydbasio-wq.github.io/portfolio/" target="_blank" rel="noopener">Live Website</a>
+    </div>
+    <p>&copy; <span id="year"></span> John Lloyd M. Basio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

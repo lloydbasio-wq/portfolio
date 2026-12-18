@@ -1,63 +1,99 @@
-// Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
+const THEMES = ["dark", "light", "khaki", "milky"];
+const DEFAULT_THEME = "dark";
 
-// Mobile menu
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-function closeMenu() {
-  menuToggle.classList.remove("open");
-  navLinks.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
+// ----- Theme switcher -----
+function setTheme(theme) {
+  if (!THEMES.includes(theme)) theme = DEFAULT_THEME;
+  document.documentElement.setAttribute("data-theme", theme);
+  try {
+    localStorage.setItem("portfolio-theme", theme);
+  } catch (e) {
+    // Storage may be blocked; the theme still applies for this visit.
+  }
+  document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.setTheme === theme));
+  });
 }
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = menuToggle.classList.toggle("open");
-  navLinks.classList.toggle("open", isOpen);
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+  btn.addEventListener("click", () => setTheme(btn.dataset.setTheme));
 });
 
-navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+// Apply the saved theme (the head script already sets it to avoid a flash)
+let savedTheme = DEFAULT_THEME;
+try {
+  savedTheme = localStorage.getItem("portfolio-theme") || DEFAULT_THEME;
+} catch (e) {
+  savedTheme = DEFAULT_THEME;
+}
+setTheme(savedTheme);
 
-// Navbar background on scroll
-const navbar = document.getElementById("navbar");
-window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 50);
-}, { passive: true });
+// ----- Footer year -----
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Highlight the active nav link
-const sections = document.querySelectorAll("main section[id]");
-const navAnchors = document.querySelectorAll(".nav-links a");
+// ----- Typing effect on the home page -----
+const typedEl = document.querySelector("[data-typed]");
+if (typedEl) {
+  const words = [
+    "Web developer in training",
+    "Vibe coder",
+    "Gamer and problem solver",
+    "Networking enthusiast",
+  ];
+  let wordIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
 
-const activeObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navAnchors.forEach((a) => {
-          a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`);
-        });
-      }
-    });
-  },
-  { rootMargin: "-45% 0px -50% 0px" }
-);
-sections.forEach((section) => activeObserver.observe(section));
+  function type() {
+    const word = words[wordIndex];
+    typedEl.textContent = word.substring(0, charIndex);
 
-// Reveal on scroll
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+    if (!deleting && charIndex < word.length) {
+      charIndex++;
+      setTimeout(type, 70);
+    } else if (deleting && charIndex > 0) {
+      charIndex--;
+      setTimeout(type, 35);
+    } else {
+      deleting = !deleting;
+      if (!deleting) wordIndex = (wordIndex + 1) % words.length;
+      setTimeout(type, deleting ? 1400 : 300);
+    }
+  }
+  type();
+}
 
-// Project filter tabs
+// ----- Cursor glow (desktop only) -----
+if (window.matchMedia("(pointer: fine)").matches) {
+  const glow = document.createElement("div");
+  glow.className = "cursor-glow";
+  document.body.appendChild(glow);
+  window.addEventListener("mousemove", (e) => {
+    glow.style.transform = `translate(${e.clientX - 190}px, ${e.clientY - 190}px)`;
+  }, { passive: true });
+}
+
+// ----- Reveal on scroll -----
+const revealEls = document.querySelectorAll(".reveal");
+if (revealEls.length && "IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach((el) => revealObserver.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("visible"));
+}
+
+// ----- Project filter tabs (projects page) -----
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 
@@ -73,18 +109,20 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// Contact form: opens the visitor's email app with the message filled in.
-// Replace the email address below with your own.
+// ----- Contact form (opens the visitor's email app) -----
+// EDIT: replace with your own email address
 const CONTACT_EMAIL = "your.email@example.com";
 const contactForm = document.getElementById("contactForm");
 
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(contactForm);
-  const subject = encodeURIComponent(`Portfolio message from ${data.get("name")}`);
-  const body = encodeURIComponent(
-    `${data.get("message")}\n\nFrom: ${data.get("name")} (${data.get("email")})`
-  );
-  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-  contactForm.reset();
-});
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const subject = encodeURIComponent(`Portfolio message from ${data.get("name")}`);
+    const body = encodeURIComponent(
+      `${data.get("message")}\n\nFrom: ${data.get("name")} (${data.get("email")})`
+    );
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    contactForm.reset();
+  });
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("portfolio-theme") || "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | John Lloyd M. Basio</title>
+  <meta name="description" content="Contact John Lloyd M. Basio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="brand">JLB<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="education.html">Education</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Choose a theme">
+      <button class="swatch sw-dark" data-set-theme="dark" aria-label="Dark theme" title="Dark"></button>
+      <button class="swatch sw-light" data-set-theme="light" aria-label="Light theme" title="Light"></button>
+      <button class="swatch sw-khaki" data-set-theme="khaki" aria-label="Khaki theme" title="Khaki"></button>
+      <button class="swatch sw-milky" data-set-theme="milky" aria-label="Milky Universe theme" title="Milky Universe"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">05 &middot; Contact</p>
+      <h1>Let's <span class="grad">connect</span></h1>
+      <p>Have a project in mind or want to collaborate? Send me a message and I'll reply.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <!-- EDIT: replace with your real contact details -->
+        <a href="mailto:lloydbasio@gmail.com" class="card info-row">
+          <span class="info-icon">&#9993;</span>
+          <div><h4>Email</h4><p>lloydbasio@gmail.com</p></div>
+        </a>
+        <a href="tel:+639813618860" class="card info-row">
+          <span class="info-icon">&#128222;</span>
+          <div><h4>Phone</h4><p>+63 981 361 8860</p></div>
+        </a>
+        <div class="card info-row">
+          <span class="info-icon">&#128205;</span>
+          <div><h4>Location</h4><p>Philippines</p></div>
+        </div>
+        <a href="https://github.com/lloydbasio-wq" target="_blank" rel="noopener" class="card info-row">
+          <span class="info-icon">&#128025;</span>
+          <div><h4>GitHub</h4><p>github.com/lloydbasio-wq</p></div>
+        </a>
+      </div>
+
+      <form class="card contact-form reveal" id="contactForm">
+        <label>
+          <span>Name</span>
+          <input type="text" name="name" placeholder="Your name" required>
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="your@email.com" required>
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://github.com/lloydbasio-wq/portfolio" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://lloydbasio-wq.github.io/portfolio/" target="_blank" rel="noopener">Live Website</a>
+    </div>
+    <p>&copy; <span id="year"></span> John Lloyd M. Basio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("portfolio-theme") || "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | John Lloyd M. Basio</title>
+  <meta name="description" content="About John Lloyd M. Basio, a BSIT student at Davao Oriental State University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="brand">JLB<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="education.html">Education</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Choose a theme">
+      <button class="swatch sw-dark" data-set-theme="dark" aria-label="Dark theme" title="Dark"></button>
+      <button class="swatch sw-light" data-set-theme="light" aria-label="Light theme" title="Light"></button>
+      <button class="swatch sw-khaki" data-set-theme="khaki" aria-label="Khaki theme" title="Khaki"></button>
+      <button class="swatch sw-milky" data-set-theme="milky" aria-label="Milky Universe theme" title="Milky Universe"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">01 &middot; About</p>
+      <h1>About <span class="grad">me</span></h1>
+      <p>A short introduction to who I am and what I'm building.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="card profile-card reveal">
+        <img src="profile.png" alt="Portrait of John Lloyd M. Basio" class="profile-photo">
+        <div class="profile-info">
+          <h3>John Lloyd M. Basio</h3>
+          <p>BSIT Student &middot; ITBAN-3B</p>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <h2>Hello, I'm John Lloyd.</h2>
+        <p>
+          I'm a third-year Bachelor of Science in Information Technology student at
+          Davao Oriental State University. I do enjoy building things for the web and
+          turning ideas into working projects while vibe coding.
+        </p>
+        <!-- EDIT: replace with your own background or goals -->
+        <p>Background: a short summary of your interests and goals goes here.</p>
+
+        <div class="stats">
+          <div class="card stat"><h3 class="grad">3rd</h3><p>Year IT Student</p></div>
+          <div class="card stat"><h3 class="grad">1+</h3><p>Featured Project</p></div>
+          <div class="card stat"><h3 class="grad">2</h3><p>Core Skills</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://github.com/lloydbasio-wq/portfolio" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://lloydbasio-wq.github.io/portfolio/" target="_blank" rel="noopener">Live Website</a>
+    </div>
+    <p>&copy; <span id="year"></span> John Lloyd M. Basio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

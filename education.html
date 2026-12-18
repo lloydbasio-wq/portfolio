@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute("data-theme", localStorage.getItem("portfolio-theme") || "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education | John Lloyd M. Basio</title>
+  <meta name="description" content="Education of John Lloyd M. Basio: A.P. Mamada Elementary School, Manay National High School, and DOrSU.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="brand">JLB<span>.</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="education.html" class="active">Education</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="Choose a theme">
+      <button class="swatch sw-dark" data-set-theme="dark" aria-label="Dark theme" title="Dark"></button>
+      <button class="swatch sw-light" data-set-theme="light" aria-label="Light theme" title="Light"></button>
+      <button class="swatch sw-khaki" data-set-theme="khaki" aria-label="Khaki theme" title="Khaki"></button>
+      <button class="swatch sw-milky" data-set-theme="milky" aria-label="Milky Universe theme" title="Milky Universe"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <p class="eyebrow">03 &middot; Education</p>
+      <h1>My academic <span class="grad">journey</span></h1>
+      <p>From elementary school to my current studies in Information Technology.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <span class="timeline-dot"></span>
+        <div class="card timeline-card">
+          <span class="timeline-year">Primary</span>
+          <h3>A.P. Mamada Elementary School</h3>
+          <p>Elementary education</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <span class="timeline-dot"></span>
+        <div class="card timeline-card">
+          <span class="timeline-year">Secondary</span>
+          <h3>Manay National High School</h3>
+          <p>Junior and Senior High School</p>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <span class="timeline-dot active"></span>
+        <div class="card timeline-card">
+          <span class="timeline-year">Present</span>
+          <h3>Davao Oriental State University (DOrSU)</h3>
+          <p>Bachelor of Science in Information Technology, 3rd Year</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://github.com/lloydbasio-wq/portfolio" target="_blank" rel="noopener">GitHub Repository</a>
+      <a href="https://lloydbasio-wq.github.io/portfolio/" target="_blank" rel="noopener">Live Website</a>
+    </div>
+    <p>&copy; <span id="year"></span> John Lloyd M. Basio</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

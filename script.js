@@ -19,7 +19,6 @@ document.querySelectorAll("[data-set-theme]").forEach((btn) => {
   btn.addEventListener("click", () => setTheme(btn.dataset.setTheme));
 });
 
-// Apply the saved theme (the head script already sets it to avoid a flash)
 let savedTheme = DEFAULT_THEME;
 try {
   savedTheme = localStorage.getItem("portfolio-theme") || DEFAULT_THEME;
@@ -32,14 +31,14 @@ setTheme(savedTheme);
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// ----- Typing effect on the home page -----
+// ----- Typing effect (home page) -----
 const typedEl = document.querySelector("[data-typed]");
 if (typedEl) {
   const words = [
     "Web developer in training",
+    "Database designer",
     "Vibe coder",
     "Gamer and problem solver",
-    "Networking enthusiast",
   ];
   let wordIndex = 0;
   let charIndex = 0;
@@ -64,7 +63,7 @@ if (typedEl) {
   type();
 }
 
-// ----- Cursor glow (desktop only) -----
+// ----- Desktop-only effects: cursor glow and ID card tilt -----
 if (window.matchMedia("(pointer: fine)").matches) {
   const glow = document.createElement("div");
   glow.className = "cursor-glow";
@@ -72,6 +71,22 @@ if (window.matchMedia("(pointer: fine)").matches) {
   window.addEventListener("mousemove", (e) => {
     glow.style.transform = `translate(${e.clientX - 190}px, ${e.clientY - 190}px)`;
   }, { passive: true });
+
+  const stage = document.getElementById("idStage");
+  const card = document.getElementById("idCard");
+  if (stage && card) {
+    stage.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty("--ry", `${(x * 16).toFixed(2)}deg`);
+      card.style.setProperty("--rx", `${(-y * 16).toFixed(2)}deg`);
+    });
+    stage.addEventListener("mouseleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  }
 }
 
 // ----- Reveal on scroll -----
@@ -124,5 +139,37 @@ if (contactForm) {
     );
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     contactForm.reset();
+  });
+}
+
+// ----- Scroll progress bar -----
+const progressBar = document.createElement("div");
+progressBar.className = "scroll-progress";
+document.body.appendChild(progressBar);
+window.addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
+}, { passive: true });
+
+// ----- Desktop extras: card spotlight and magnetic buttons -----
+if (window.matchMedia("(pointer: fine)").matches) {
+  document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
+
+  document.querySelectorAll(".btn-primary").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.25}px)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
   });
 }

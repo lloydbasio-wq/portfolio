@@ -13,20 +13,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skills | John Lloyd M. Basio</title>
-  <meta name="description" content="Skills and technologies of John Lloyd M. Basio.">
+  <meta name="description" content="Skills and technologies of John Lloyd M. Basio: HTML, CSS, JavaScript, PHP, MySQL, and Git.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238b5cf6'/%3E%3Ctext x='50' y='64' font-size='42' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'%3EJLB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="nav">
-    <a href="index.html" class="brand">JLB<span>.</span></a>
-    <nav class="nav-links">
+    <a href="index.html" class="brand" aria-label="Home">JLB<span>.</span></a>
+    <nav class="nav-links" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="skills.html" class="active">Skills</a>
+      <a href="skills.html" class="active" aria-current="page">Skills</a>
       <a href="education.html">Education</a>
       <a href="projects.html">Projects</a>
       <a href="contact.html">Contact</a>
@@ -47,14 +49,46 @@
     </div>
 
     <div class="skills-grid">
-      <div class="card skill-card reveal"><span class="skill-icon html">H</span><h3>HTML5</h3><p>Semantic, structured pages</p></div>
-      <div class="card skill-card reveal"><span class="skill-icon css">C</span><h3>CSS3</h3><p>Responsive layouts and themes</p></div>
-      <div class="card skill-card reveal"><span class="skill-icon js">JS</span><h3>JavaScript</h3><p>Interactivity and behavior</p></div>
-      <div class="card skill-card reveal"><span class="skill-icon php">P</span><h3>PHP</h3><p>Server-side logic</p></div>
-      <div class="card skill-card reveal"><span class="skill-icon sql">DB</span><h3>MySQL</h3><p>Database design</p></div>
-      <div class="card skill-card reveal"><span class="skill-icon git">G</span><h3>Git &amp; GitHub</h3><p>Version control and hosting</p></div>
-      <div class="card skill-card reveal"><span class="skill-icon vibe">AI</span><h3>Vibe Coding</h3><p>AI-assisted building</p></div>
-      <div class="card skill-card reveal"><span class="skill-icon game">&#127918;</span><h3>Gaming</h3><p>Strategy and teamwork</p></div>
+      <div class="card skill-card reveal">
+        <span class="skill-icon logo-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="HTML5 logo"></span>
+        <h3>HTML5</h3>
+        <p>Semantic, structured pages</p>
+      </div>
+      <div class="card skill-card reveal">
+        <span class="skill-icon logo-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="CSS3 logo"></span>
+        <h3>CSS3</h3>
+        <p>Responsive layouts and themes</p>
+      </div>
+      <div class="card skill-card reveal">
+        <span class="skill-icon logo-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript logo"></span>
+        <h3>JavaScript</h3>
+        <p>Interactivity and behavior</p>
+      </div>
+      <div class="card skill-card reveal">
+        <span class="skill-icon logo-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="PHP logo"></span>
+        <h3>PHP</h3>
+        <p>Server-side logic</p>
+      </div>
+      <div class="card skill-card reveal">
+        <span class="skill-icon logo-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="MySQL logo"></span>
+        <h3>MySQL</h3>
+        <p>Database design</p>
+      </div>
+      <div class="card skill-card reveal">
+        <span class="skill-icon logo-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git logo"></span>
+        <h3>Git &amp; GitHub</h3>
+        <p>Version control and hosting</p>
+      </div>
+      <div class="card skill-card reveal">
+        <span class="skill-icon vibe">AI</span>
+        <h3>Vibe Coding</h3>
+        <p>AI-assisted building</p>
+      </div>
+      <div class="card skill-card reveal">
+        <span class="skill-icon logo-box"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/pubg.svg" alt="PUBG logo"></span>
+        <h3>PUBG Mobile</h3>
+        <p>Squad strategy and teamwork in competitive gaming</p>
+      </div>
     </div>
   </main>
 

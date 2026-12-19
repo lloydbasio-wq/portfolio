@@ -12,24 +12,32 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact | John Lloyd M. Basio</title>
-  <meta name="description" content="Contact John Lloyd M. Basio.">
+  <title>John Lloyd M. Basio | IT Student and Web Developer</title>
+  <meta name="description" content="Portfolio of John Lloyd M. Basio, BS Information Technology student at Davao Oriental State University. Web development, databases, and projects.">
+  <meta name="author" content="John Lloyd M. Basio">
+  <meta name="theme-color" content="#8b5cf6">
+  <meta property="og:title" content="John Lloyd M. Basio | Portfolio">
+  <meta property="og:description" content="IT student at Davao Oriental State University. Web development, databases, and projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lloydbasio-wq.github.io/portfolio/">
+  <!-- Favicon: a simple "JLB" badge -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%238b5cf6'/%3E%3Ctext x='50' y='64' font-size='42' text-anchor='middle' fill='white' font-family='monospace' font-weight='700'%3EJLB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="nav">
-    <a href="index.html" class="brand">JLB<span>.</span></a>
-    <nav class="nav-links">
-      <a href="index.html">Home</a>
+    <a href="index.html" class="brand" aria-label="Home">JLB<span>.</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">Home</a>
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
       <a href="education.html">Education</a>
       <a href="projects.html">Projects</a>
-      <a href="contact.html" class="active">Contact</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <div class="theme-switch" role="group" aria-label="Choose a theme">
       <button class="swatch sw-dark" data-set-theme="dark" aria-label="Dark theme" title="Dark"></button>
@@ -40,57 +48,181 @@
   </header>
 
   <main class="page">
-    <div class="page-head">
-      <p class="eyebrow">05 &middot; Contact</p>
-      <h1>Let's <span class="grad">connect</span></h1>
-      <p>Have a project in mind or want to collaborate? Send me a message and I'll reply.</p>
-    </div>
 
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <!-- EDIT: replace with your real contact details -->
-        <a href="mailto:lloydbasio@gmail.com" class="card info-row">
-          <span class="info-icon">&#9993;</span>
-          <div><h4>Email</h4><p>lloydbasio@gmail.com</p></div>
-        </a>
-        <a href="tel:+639813618860" class="card info-row">
-          <span class="info-icon">&#128222;</span>
-          <div><h4>Phone</h4><p>+63 981 361 8860</p></div>
-        </a>
-        <div class="card info-row">
-          <span class="info-icon">&#128205;</span>
-          <div><h4>Location</h4><p>Philippines</p></div>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="status">
+          <span class="status-dot"></span>
+          <!-- EDIT: change to your own status, e.g. "Open to internships" -->
+          Open to internships and collaborations
+        </span>
+        <h1>Hi, I'm <span class="grad">John Lloyd</span> M. Basio.</h1>
+        <p class="typed-line" data-typed></p>
+        <p class="lead">
+          BS Information Technology student at Davao Oriental State University. I build web
+          projects, design databases while vibe coding, and explore new ways of creating with AI.
+        </p>
+        <div class="hero-buttons">
+          <a href="projects.html" class="btn btn-primary">View my projects &rarr;</a>
+          <!-- EDIT: replace # with your CV file, e.g. cv.pdf -->
+          <a href="#" class="btn btn-ghost">Download CV</a>
+          <a href="contact.html" class="btn btn-ghost">Contact me</a>
         </div>
-        <a href="https://github.com/lloydbasio-wq" target="_blank" rel="noopener" class="card info-row">
-          <span class="info-icon">&#128025;</span>
-          <div><h4>GitHub</h4><p>github.com/lloydbasio-wq</p></div>
-        </a>
       </div>
 
-      <form class="card contact-form reveal" id="contactForm">
-        <label>
-          <span>Name</span>
-          <input type="text" name="name" placeholder="Your name" required>
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" name="email" placeholder="your@email.com" required>
-        </label>
-        <label>
-          <span>Message</span>
-          <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-        </label>
-        <button type="submit" class="btn btn-primary">Send message</button>
-      </form>
+      <!-- STUDENT ID CARD -->
+      <div class="id-stage" id="idStage">
+        <div class="id-card" id="idCard" aria-label="Student identification card of John Lloyd M. Basio">
+          <div class="id-slot"></div>
+          <div class="id-head">
+            <div class="id-logo">DO</div>
+            <div class="id-campus">
+              <strong>Davao Oriental State University</strong>
+              <span>Student Identification Card</span>
+            </div>
+          </div>
+          <div class="id-body">
+            <img src="id-photo.jpg" alt="Photo of John Lloyd M. Basio" class="id-photo">
+            <div class="id-info">
+              <div>
+                <div class="id-label">Name</div>
+                <div class="id-name">John Lloyd M. Basio</div>
+              </div>
+              <div>
+                <div class="id-label">Student ID</div>
+                <div class="id-number">2024-2509</div>
+              </div>
+              <div>
+                <div class="id-label">Program</div>
+                <div class="id-value">BS Information Technology</div>
+              </div>
+              <div>
+                <div class="id-label">Major</div>
+                <div class="id-value">IT_BAN</div>
+              </div>
+            </div>
+          </div>
+          <div class="id-footer">
+            <div class="id-barcode" aria-hidden="true"></div>
+            <div class="id-valid">Portfolio<br>Verified</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK STATS -->
+    <section class="stat-strip">
+      <div class="card reveal"><h3 class="grad">3rd</h3><p>Year BSIT Student</p></div>
+      <div class="card reveal"><h3 class="grad">1+</h3><p>Featured Project</p></div>
+      <div class="card reveal"><h3 class="grad">4</h3><p>Themes to Explore</p></div>
+    </section>
+
+    <!-- FOCUS AREAS -->
+    <div class="section-row reveal">
+      <div>
+        <p class="eyebrow">What I do</p>
+        <h2>Focus areas</h2>
+      </div>
+      <a href="skills.html">All skills &rarr;</a>
     </div>
+
+    <section class="focus-grid">
+      <div class="card focus-card reveal">
+        <span class="icon">&lt;/&gt;</span>
+        <h3>Web Development</h3>
+        <p>Responsive websites built with HTML, CSS, and JavaScript, with a focus on clean design with A.I. assistant</p>
+      </div>
+      <div class="card focus-card reveal">
+        <span class="icon">DB</span>
+        <h3>Databases and Systems</h3>
+        <p>Database design with MySQL, and systems built with PHP for real-world problems, and solutions.</p>
+      </div>
+      <div class="card focus-card reveal">
+        <span class="icon">AI</span>
+        <h3>Vibe Coding</h3>
+        <p>Turning ideas into working prototypes quickly with AI-assisted development.</p>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT -->
+    <div class="section-row reveal">
+      <div>
+        <p class="eyebrow">Featured work</p>
+        <h2>Latest project</h2>
+      </div>
+      <a href="projects.html">All projects &rarr;</a>
+    </div>
+
+    <article class="card project-card feature-project reveal">
+      <div class="project-thumb">
+        <img src="screenshots/matiao.png" alt="Matiao Safety Insights screenshot" onerror="this.remove()">
+        <span class="thumb-label">Matiao</span>
+      </div>
+      <div class="project-body">
+        <p class="eyebrow">PHP &middot; MySQL &middot; XAMPP</p>
+        <h3>Matiao Safety Insights</h3>
+        <p>A research website for Purok Matahimik-1, with database design and a community questionnaire. Run on:</p>
+        <div class="tags"><span>PHP</span><span>MySQL</span><span>XAMPP</span></div>
+        <div class="project-links">
+          <!-- EDIT: replace with your real links if they differ -->
+          <a href="https://github.com/lloydbasio-wq/portfolio" target="_blank" rel="noopener">GitHub &rarr;</a>
+          <a href="https://lloydbasio-wq.github.io/portfolio/" target="_blank" rel="noopener">Live Site &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- EXPLORE -->
+    <div class="section-row reveal">
+      <div>
+        <p class="eyebrow">Explore</p>
+        <h2>Get to know me</h2>
+      </div>
+    </div>
+
+    <section class="menu-grid">
+      <a href="about.html" class="card menu-tile reveal">
+        <span class="num">01</span>
+        <h3>About</h3>
+        <p>Who I am and what I'm working toward.</p>
+        <span class="arrow">Open &rarr;</span>
+      </a>
+      <a href="skills.html" class="card menu-tile reveal">
+        <span class="num">02</span>
+        <h3>Skills</h3>
+        <p>The tools and technologies I use.</p>
+        <span class="arrow">Open &rarr;</span>
+      </a>
+      <a href="education.html" class="card menu-tile reveal">
+        <span class="num">03</span>
+        <h3>Education</h3>
+        <p>My path from elementary/primary to university.</p>
+        <span class="arrow">Open &rarr;</span>
+      </a>
+      <a href="projects.html" class="card menu-tile reveal">
+        <span class="num">04</span>
+        <h3>Projects</h3>
+        <p>Selected work and what it does.</p>
+        <span class="arrow">Open &rarr;</span>
+      </a>
+      <a href="contact.html" class="card menu-tile reveal">
+        <span class="num">05</span>
+        <h3>Contact</h3>
+        <p>Send a message or find my links.</p>
+        <span class="arrow">Open &rarr;</span>
+      </a>
+    </section>
+
   </main>
 
   <footer class="footer">
     <div class="footer-links">
+      <!-- EDIT: replace with your real URLs -->
       <a href="https://github.com/lloydbasio-wq/portfolio" target="_blank" rel="noopener">GitHub Repository</a>
       <a href="https://lloydbasio-wq.github.io/portfolio/" target="_blank" rel="noopener">Live Website</a>
+      <a href="contact.html">Contact</a>
     </div>
-    <p>&copy; <span id="year"></span> John Lloyd M. Basio</p>
+    <p>&copy; <span id="year"></span> John Lloyd M. Basio. Built with HTML, CSS, and JavaScript.</p>
   </footer>
 
   <script src="script.js"></script>
